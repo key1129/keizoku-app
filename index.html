@@ -119,8 +119,12 @@
 
     .reset-button {
       background: #ffffff;
-      color: #6b7280;
-      border: 1px solid #e5e7eb;
+      color: #dc2626;
+      border: 1px solid #fee2e2;
+    }
+    
+    .reset-button:hover {
+      background: #fff5f5;
     }
 
     .settings {
@@ -162,16 +166,60 @@
       line-height: 1.6;
     }
 
-    .reset-record {
-      margin-top: 10px;
-      color: #dc2626;
-      font-size: 13px;
-      line-height: 1.6;
+    /* 新設：リセットログ表示エリアのスタイル */
+    .log-container {
+      margin-top: 20px;
       text-align: left;
-      background: #fef2f2;
-      padding: 12px;
-      border-radius: 14px;
-      border: 1px dashed #fca5a5;
+      background: #fdf2f8;
+      border: 1px solid #fce7f3;
+      border-radius: 18px;
+      padding: 16px;
+    }
+
+    .log-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #9d174d;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .clear-log-btn {
+      font-size: 11px;
+      background: none;
+      border: none;
+      color: #9ca3af;
+      cursor: pointer;
+      padding: 2px 6px;
+      margin: 0;
+      width: auto;
+    }
+
+    .log-list {
+      max-height: 180px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .log-item {
+      font-size: 13px;
+      line-height: 1.5;
+      color: #4b5563;
+      padding: 8px 0;
+      border-bottom: 1px dashed #fbcfe8;
+    }
+
+    .log-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .log-meta {
+      font-weight: 700;
+      color: #be185d;
+      margin-bottom: 2px;
     }
 
     .footer {
@@ -207,13 +255,21 @@
     </button>
 
     <button class="reset-button" id="resetButton">
-      リセット！明日からまた積み上げていこう☺
+      リセットして原因を記録する
     </button>
 
     <div class="notice" id="notice"></div>
 
     <div class="last-record" id="lastRecord"></div>
-    <div id="resetRecord"></div>
+
+    <!-- 追加：リセット履歴（原因ログ）セクション -->
+    <div class="log-container" id="logContainer" style="display: none;">
+      <div class="log-title">
+        <span>⚠️ リセット原因の記録履歴</span>
+        <button class="clear-log-btn" id="clearLogButton">履歴クリア</button>
+      </div>
+      <div class="log-list" id="logList"></div>
+    </div>
 
     <section class="settings">
       <label for="habitName">目標名</label>
@@ -236,7 +292,7 @@
   </main>
 
   <script>
-    const STORAGE_KEY = "anger_management_streak_app_v1";
+    const STORAGE_KEY = "anger_management_streak_app_v2";
 
     const mainText = document.getElementById("mainText");
     const statusText = document.getElementById("statusText");
@@ -244,7 +300,10 @@
     const level2Button = document.getElementById("level2Button");
     const notice = document.getElementById("notice");
     const lastRecord = document.getElementById("lastRecord");
-    const resetRecord = document.getElementById("resetRecord");
+    
+    const logContainer = document.getElementById("logContainer");
+    const logList = document.getElementById("logList");
+    const clearLogButton = document.getElementById("clearLogButton");
 
     const habitNameInput = document.getElementById("habitName");
     const level1TextInput = document.getElementById("level1Text");
@@ -263,7 +322,7 @@
         streak: 0,
         lastTapDate: null,
         lastLevel: null,
-        lastResetText: null
+        resetLogs: [] // リセット履歴を格納する配列
       };
 
       try {
@@ -344,12 +403,20 @@
         lastRecord.textContent = "";
       }
 
-      if (state.lastResetText) {
-        resetRecord.className = "reset-record";
-        resetRecord.textContent = state.lastResetText;
+      // ログの描画
+      if (state.resetLogs && state.resetLogs.length > 0) {
+        logContainer.style.display = "block";
+        logList.innerHTML = "";
+        // 新しいログが上に来るように逆順でループ
+        for (let i = state.resetLogs.length - 1; i >= 0; i--) {
+          const log = state.resetLogs[i];
+          const item = document.createElement("div");
+          item.className = "log-item";
+          item.innerHTML = `<div class="log-meta">${log.date}（継続${log.streak}日目でリセット）</div><div>${log.reason}</div>`;
+          logList.appendChild(item);
+        }
       } else {
-        resetRecord.className = "";
-        resetRecord.textContent = "";
+        logContainer.style.display = "none";
       }
     }
 
@@ -395,15 +462,26 @@
     }
 
     function resetAll() {
-      const ok = confirm("継続日数をリセットしますか？");
+      const ok = confirm("継続日数をリセットして原因を記録しますか？");
       if (!ok) return;
 
-      const reason = prompt("何がリセットの原因でしたか？（今後の振り返りのために原因を入力してください）");
-      if (reason === null) return; 
+      const reason = prompt("何がリセットの原因でしたか？損得勘定が乱れた状況や感情を詳しく記録できます。");
+      if (reason === null) return; // キャンセルされたら処理中断
 
-      const prevStreak = state.streak || 0;
-      const inputReason = reason.trim() || "（原因の入力なし）";
-      state.lastResetText = `継続${prevStreak}日目でリセット。原因：${inputReason}`;
+      const cleanedReason = reason.trim() || "原因の入力なし";
+      const today = todayKey();
+
+      // 配列がない場合の初期化処理
+      if (!state.resetLogs) {
+        state.resetLogs = [];
+      }
+
+      // 新しいログオブジェクトを構造化して保存
+      state.resetLogs.push({
+        date: today,
+        streak: state.streak || 0,
+        reason: cleanedReason
+      });
 
       state.streak = 0;
       state.lastTapDate = null;
@@ -411,9 +489,20 @@
 
       saveState();
       updateInputFields();
-      notice.textContent = "リセットしました。明日からまた積み上げていこう☺";
+      notice.textContent = "リセットを実行し、原因をログに保存しました。明日からまた積み上げましょう！";
       render();
     }
+
+    // ログの全クリア機能
+    clearLogButton.addEventListener("click", function() {
+      const ok = confirm("これまでのリセット原因ログをすべて削除しますか？（元に戻せません）");
+      if (ok) {
+        state.resetLogs = [];
+        saveState();
+        render();
+        notice.textContent = "ログ履歴をクリアしました。";
+      }
+    });
 
     level1Button.addEventListener("click", function () {
       recordToday(state.level1Text || "腹を立てなかった！");
