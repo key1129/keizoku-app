@@ -93,7 +93,7 @@
       font-size: 16px;
       font-weight: 700;
       cursor: pointer;
-      margin-top: 12px; /* ボタン同士の間隔を一律で綺麗に調整 */
+      margin-top: 12px;
     }
 
     .level1-button {
@@ -162,8 +162,20 @@
       line-height: 1.6;
     }
 
+    .reset-record {
+      margin-top: 10px;
+      color: #dc2626;
+      font-size: 13px;
+      line-height: 1.6;
+      text-align: left;
+      background: #fef2f2;
+      padding: 12px;
+      border-radius: 14px;
+      border: 1px dashed #fca5a5;
+    }
+
     .footer {
-      margin-top: 24px; /* 設定欄との間隔を確保 */
+      margin-top: 24px;
       color: #9ca3af;
       font-size: 12px;
       line-height: 1.6;
@@ -201,6 +213,7 @@
     <div class="notice" id="notice"></div>
 
     <div class="last-record" id="lastRecord"></div>
+    <div id="resetRecord"></div>
 
     <section class="settings">
       <label for="habitName">目標名</label>
@@ -231,6 +244,7 @@
     const level2Button = document.getElementById("level2Button");
     const notice = document.getElementById("notice");
     const lastRecord = document.getElementById("lastRecord");
+    const resetRecord = document.getElementById("resetRecord");
 
     const habitNameInput = document.getElementById("habitName");
     const level1TextInput = document.getElementById("level1Text");
@@ -248,7 +262,8 @@
         level2Text: "表情に出さなかった！",
         streak: 0,
         lastTapDate: null,
-        lastLevel: null
+        lastLevel: null,
+        lastResetText: null
       };
 
       try {
@@ -328,6 +343,14 @@
       } else {
         lastRecord.textContent = "";
       }
+
+      if (state.lastResetText) {
+        resetRecord.className = "reset-record";
+        resetRecord.textContent = state.lastResetText;
+      } else {
+        resetRecord.className = "";
+        resetRecord.textContent = "";
+      }
     }
 
     function recordToday(levelText) {
@@ -373,8 +396,14 @@
 
     function resetAll() {
       const ok = confirm("継続日数をリセットしますか？");
-
       if (!ok) return;
+
+      const reason = prompt("何がリセットの原因でしたか？（今後の振り返りのために原因を入力してください）");
+      if (reason === null) return; 
+
+      const prevStreak = state.streak || 0;
+      const inputReason = reason.trim() || "（原因の入力なし）";
+      state.lastResetText = `継続${prevStreak}日目でリセット。原因：${inputReason}`;
 
       state.streak = 0;
       state.lastTapDate = null;
