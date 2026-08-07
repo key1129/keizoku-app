@@ -1,349 +1,45 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>アンガーマネジメント継続アプリ</title>
-
-  <meta name="theme-color" content="#f97316" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-title" content="アンガーマネジメント" />
-  
-  <link rel="icon" type="image/png" href="https://fonts.gstatic.com/s/e/notoemoji/latest/1f525/512.png" />
-  <link rel="apple-touch-icon" href="https://fonts.gstatic.com/s/e/notoemoji/latest/1f525/512.png" />
-
-  <style>
-    * {
-      box-sizing: border-box;
-    }
-
-    body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background: linear-gradient(180deg, #fff7ed, #ffffff);
-      color: #1f2937;
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-    }
-
-    .app {
-      width: 100%;
-      max-width: 420px;
-      background: #ffffff;
-      border-radius: 28px;
-      padding: 28px;
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.08);
-      text-align: center;
-    }
-
-    .icon {
-      width: 64px;
-      height: 64px;
-      margin: 0 auto 16px;
-      border-radius: 50%;
-      background: #ffedd5;
-      color: #ea580c;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 34px;
-    }
-
-    .subtitle {
-      color: #6b7280;
-      font-size: 14px;
-      margin-bottom: 8px;
-    }
-
-    h1 {
-      font-size: 30px;
-      line-height: 1.35;
-      margin: 0 0 20px;
-    }
-
-    .days {
-      color: #ea580c;
-      font-size: 48px;
-      font-weight: 800;
-    }
-
-    .status {
-      background: #f9fafb;
-      border-radius: 18px;
-      padding: 14px;
-      font-size: 14px;
-      color: #4b5563;
-      margin-bottom: 20px;
-      min-height: 56px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      line-height: 1.6;
-    }
-
-    button {
-      width: 100%;
-      border: none;
-      border-radius: 18px;
-      padding: 16px;
-      font-size: 16px;
-      font-weight: 700;
-      cursor: pointer;
-      margin-top: 12px;
-    }
-
-    .level1-button {
-      background: #f97316;
-      color: white;
-    }
-
-    .level2-button {
-      background: #fdba74;
-      color: #7c2d12;
-    }
-
-    button:disabled {
-      background: #d1d5db;
-      color: #6b7280;
-      cursor: not-allowed;
-    }
-
-    .save-button {
-      background: #111827;
-      color: white;
-    }
-
-    .reset-button {
-      background: #ffffff;
-      color: #dc2626;
-      border: 1px solid #fee2e2;
-    }
-    
-    .reset-button:hover {
-      background: #fff5f5;
-    }
-
-    .settings {
-      margin-top: 24px;
-      padding: 16px;
-      border: 1px solid #f3f4f6;
-      border-radius: 18px;
-      text-align: left;
-    }
-
-    label {
-      display: block;
-      font-size: 14px;
-      font-weight: 700;
-      margin-bottom: 8px;
-    }
-
-    input {
-      width: 100%;
-      border: 1px solid #d1d5db;
-      border-radius: 14px;
-      padding: 14px;
-      font-size: 16px;
-      margin-bottom: 10px;
-    }
-
-    .notice {
-      color: #c2410c;
-      font-size: 14px;
-      margin-top: 12px;
-      min-height: 20px;
-      line-height: 1.6;
-    }
-
-    .last-record {
-      margin-top: 12px;
-      color: #6b7280;
-      font-size: 13px;
-      line-height: 1.6;
-    }
-
-    /* 新設：リセットログ表示エリアのスタイル */
-    .log-container {
-      margin-top: 20px;
-      text-align: left;
-      background: #fdf2f8;
-      border: 1px solid #fce7f3;
-      border-radius: 18px;
-      padding: 16px;
-    }
-
-    .log-title {
-      font-size: 14px;
-      font-weight: 700;
-      color: #9d174d;
-      margin-bottom: 10px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .clear-log-btn {
-      font-size: 11px;
-      background: none;
-      border: none;
-      color: #9ca3af;
-      cursor: pointer;
-      padding: 2px 6px;
-      margin: 0;
-      width: auto;
-    }
-
-    .log-list {
-      max-height: 180px;
-      overflow-y: auto;
-      padding-right: 4px;
-    }
-
-    .log-item {
-      font-size: 13px;
-      line-height: 1.5;
-      color: #4b5563;
-      padding: 8px 0;
-      border-bottom: 1px dashed #fbcfe8;
-    }
-
-    .log-item:last-child {
-      border-bottom: none;
-      padding-bottom: 0;
-    }
-
-    .log-meta {
-      font-weight: 700;
-      color: #be185d;
-      margin-bottom: 2px;
-    }
-
-    .footer {
-      margin-top: 24px;
-      color: #9ca3af;
-      font-size: 12px;
-      line-height: 1.6;
-    }
-  </style>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- React & ReactDOM CDN -->
+  <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+  <!-- Babel for JSX -->
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
 </head>
+<body class="bg-gradient-to-b from-orange-50 via-white to-rose-50 min-h-screen text-slate-800">
+  <div id="root"></div>
 
-<body>
-  <main class="app">
-    <div class="icon">&#128293;</div>
+  <script type="text/babel">
+    const { useState, useEffect, useMemo, useRef } = React;
 
-    <div class="subtitle">どちらか達成すれば継続</div>
+    const STORAGE_KEY = "anger_management_streak_app_v3";
+    const BACKUP_VERSION = 1;
 
-    <h1 id="mainText">
-      腹を立てない（損得勘定）が<br>
-      <span class="days">0</span> 日継続中
-    </h1>
+    const CATEGORIES = [
+      "職場", "家族", "夫婦・パートナー", "子ども",
+      "通勤・移動", "睡眠不足", "体調", "SNS・インターネット", "その他"
+    ];
 
-    <div class="status" id="statusText">
-      今日どちらかをタップすると、1日目として記録されます。
-    </div>
-
-    <button class="level1-button" id="level1Button">
-      腹を立てなかった！
-    </button>
-
-    <button class="level2-button" id="level2Button">
-      表情に出さなかった！
-    </button>
-
-    <button class="reset-button" id="resetButton">
-      リセットして原因を記録する
-    </button>
-
-    <div class="notice" id="notice"></div>
-
-    <div class="last-record" id="lastRecord"></div>
-
-    <!-- 追加：リセット履歴（原因ログ）セクション -->
-    <div class="log-container" id="logContainer" style="display: none;">
-      <div class="log-title">
-        <span>⚠️ リセット原因の記録履歴</span>
-        <button class="clear-log-btn" id="clearLogButton">履歴クリア</button>
-      </div>
-      <div class="log-list" id="logList"></div>
-    </div>
-
-    <section class="settings">
-      <label for="habitName">目標名</label>
-      <input id="habitName" type="text" placeholder="例：腹を立てない（損得勘定）" />
-
-      <label for="level1Text">達成レベル1</label>
-      <input id="level1Text" type="text" placeholder="例：腹を立てなかった！" />
-
-      <label for="level2Text">達成レベル2</label>
-      <input id="level2Text" type="text" placeholder="例：表情に出さなかった！" />
-
-      <button class="save-button" id="saveButton">
-        設定を保存
-      </button>
-    </section>
-
-    <div class="footer">
-      データはこのスマホのブラウザ内に保存されます
-    </div>
-  </main>
-
-  <script>
-    const STORAGE_KEY = "anger_management_streak_app_v2";
-
-    const mainText = document.getElementById("mainText");
-    const statusText = document.getElementById("statusText");
-    const level1Button = document.getElementById("level1Button");
-    const level2Button = document.getElementById("level2Button");
-    const notice = document.getElementById("notice");
-    const lastRecord = document.getElementById("lastRecord");
-    
-    const logContainer = document.getElementById("logContainer");
-    const logList = document.getElementById("logList");
-    const clearLogButton = document.getElementById("clearLogButton");
-
-    const habitNameInput = document.getElementById("habitName");
-    const level1TextInput = document.getElementById("level1Text");
-    const level2TextInput = document.getElementById("level2Text");
-
-    const saveButton = document.getElementById("saveButton");
-    const resetButton = document.getElementById("resetButton");
-
-    let state = loadState();
-
-    function loadState() {
-      const defaultState = {
-        habitName: "腹を立てない（損得勘定）",
-        level1Text: "腹を立てなかった！",
-        level2Text: "表情に出さなかった！",
-        streak: 0,
-        lastTapDate: null,
-        lastLevel: null,
-        resetLogs: [] // リセット履歴を格納する配列
-      };
-
-      try {
-        const saved = localStorage.getItem(STORAGE_KEY);
-        if (!saved) return defaultState;
-        return { ...defaultState, ...JSON.parse(saved) };
-      } catch {
-        return defaultState;
-      }
-    }
-
-    function saveState() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-    }
+    const defaultState = {
+      habitName: "腹を立てない（損得勘定）",
+      level1Text: "腹を立てなかった！",
+      level2Text: "表情に出さなかった！",
+      streak: 0,
+      bestStreak: 0,
+      lastTapDate: null,
+      lastLevel: null,
+      resetLogs: [],
+    };
 
     function todayKey() {
       const d = new Date();
-      const year = d.getFullYear();
-      const month = String(d.getMonth() + 1).padStart(2, "0");
-      const day = String(d.getDate()).padStart(2, "0");
-      return `${year}-${month}-${day}`;
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
     }
 
     function dateFromKey(key) {
@@ -352,173 +48,459 @@
     }
 
     function diffDays(newerKey, olderKey) {
-      const newer = dateFromKey(newerKey);
-      const older = dateFromKey(olderKey);
-      return Math.round((newer - older) / 86400000);
+      return Math.round((dateFromKey(newerKey) - dateFromKey(olderKey)) / 86400000);
     }
 
-    function updateInputFields() {
-      habitNameInput.value = state.habitName || "";
-      level1TextInput.value = state.level1Text || "";
-      level2TextInput.value = state.level2Text || "";
+    function makeId() {
+      if (window.crypto?.randomUUID) return window.crypto.randomUUID();
+      return `${Date.now()}-${Math.random().toString(16).slice(2)}`;
     }
 
-    function render() {
+    function normalizeState(data) {
+      const logs = Array.isArray(data?.resetLogs)
+        ? data.resetLogs.map((log) => ({
+            id: String(log.id || makeId()),
+            date: typeof log.date === "string" ? log.date : todayKey(),
+            streak: Number.isFinite(Number(log.streak)) ? Math.max(0, Number(log.streak)) : 0,
+            category: typeof log.category === "string" && log.category.trim() ? log.category.trim() : "その他",
+            reason: typeof log.reason === "string" && log.reason.trim() ? log.reason.trim() : "原因の入力なし",
+            createdAt: typeof log.createdAt === "string" ? log.createdAt : new Date().toISOString(),
+          }))
+        : [];
+
+      const streak = Number.isFinite(Number(data?.streak)) ? Math.max(0, Number(data.streak)) : 0;
+      const logMaximum = logs.reduce((max, log) => Math.max(max, log.streak), 0);
+      const bestStreak = Math.max(
+        streak,
+        logMaximum,
+        Number.isFinite(Number(data?.bestStreak)) ? Math.max(0, Number(data.bestStreak)) : 0
+      );
+
+      return {
+        ...defaultState,
+        habitName: typeof data?.habitName === "string" && data.habitName.trim() ? data.habitName.trim() : defaultState.habitName,
+        level1Text: typeof data?.level1Text === "string" && data.level1Text.trim() ? data.level1Text.trim() : defaultState.level1Text,
+        level2Text: typeof data?.level2Text === "string" && data.level2Text.trim() ? data.level2Text.trim() : defaultState.level2Text,
+        streak,
+        bestStreak,
+        lastTapDate: typeof data?.lastTapDate === "string" ? data.lastTapDate : null,
+        lastLevel: typeof data?.lastLevel === "string" ? data.lastLevel : null,
+        resetLogs: logs,
+      };
+    }
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        return saved ? normalizeState(JSON.parse(saved)) : defaultState;
+      } catch {
+        return defaultState;
+      }
+    }
+
+    function escapeCsv(value) {
+      const text = String(value ?? "");
+      return `"${text.replaceAll('"', '""')}"`;
+    }
+
+    function App() {
+      const [state, setState] = useState(loadState);
+      const [notice, setNotice] = useState("");
+      const [resetOpen, setResetOpen] = useState(false);
+      const [category, setCategory] = useState(CATEGORIES[0]);
+      const [reason, setReason] = useState("");
+      const [settingsOpen, setSettingsOpen] = useState(false);
+      const [draft, setDraft] = useState({
+        habitName: state.habitName,
+        level1Text: state.level1Text,
+        level2Text: state.level2Text,
+      });
+      const fileInputRef = useRef(null);
+
+      useEffect(() => {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      }, [state]);
+
       const today = todayKey();
       const alreadyTappedToday = state.lastTapDate === today;
-      const habitName = state.habitName || "習慣";
 
-      mainText.innerHTML = `${habitName}が<br><span class="days">${state.streak}</span> 日継続中`;
-
-      level1Button.textContent = state.level1Text || "腹を立てなかった！";
-      level2Button.textContent = state.level2Text || "表情に出さなかった！";
-
-      if (!state.lastTapDate) {
-        statusText.textContent = "今日どちらかをタップすると、1日目として記録されます。";
-      } else if (alreadyTappedToday) {
-        statusText.textContent = "今日は記録済みです。明日また記録できます。";
-      } else {
+      const statusText = useMemo(() => {
+        if (!state.lastTapDate) return "今日どちらかをタップすると、1日目として記録されます。";
+        if (alreadyTappedToday) return "今日は記録済みです。明日また記録できます。";
         const gap = diffDays(today, state.lastTapDate);
+        if (gap === 1) return `今日どちらかをタップすると、${state.streak + 1}日目になります。`;
+        if (gap > 1) return `前回から${gap - 1}日空いています。今日タップすると1日目から再開します。`;
+        return "スマホの日付設定を確認してください。";
+      }, [alreadyTappedToday, state.lastTapDate, state.streak, today]);
 
-        if (gap === 1) {
-          statusText.textContent = `今日どちらかをタップすると、${state.streak + 1}日目になります。`;
-        } else if (gap > 1) {
-          statusText.textContent = `前回から${gap - 1}日空いています。今日タップすると1日目から再開します。`;
-        } else {
-          statusText.textContent = "スマホの日付設定を確認してください。";
+      const categoryStats = useMemo(() => {
+        const counts = {};
+        state.resetLogs.forEach((log) => {
+          counts[log.category] = (counts[log.category] || 0) + 1;
+        });
+        return Object.entries(counts)
+          .map(([name, count]) => ({ name, count }))
+          .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name, "ja"));
+      }, [state.resetLogs]);
+
+      function recordToday(levelText) {
+        if (alreadyTappedToday) {
+          setNotice("今日はすでに記録済みです。");
+          return;
         }
-      }
-
-      level1Button.disabled = alreadyTappedToday;
-      level2Button.disabled = alreadyTappedToday;
-
-      if (alreadyTappedToday) {
-        level1Button.textContent = "今日は記録済み";
-        level2Button.textContent = "今日は記録済み";
-      }
-
-      if (state.lastTapDate && state.lastLevel) {
-        lastRecord.textContent = `前回の記録：${state.lastTapDate} ／ ${state.lastLevel}`;
-      } else {
-        lastRecord.textContent = "";
-      }
-
-      // ログの描画
-      if (state.resetLogs && state.resetLogs.length > 0) {
-        logContainer.style.display = "block";
-        logList.innerHTML = "";
-        // 新しいログが上に来るように逆順でループ
-        for (let i = state.resetLogs.length - 1; i >= 0; i--) {
-          const log = state.resetLogs[i];
-          const item = document.createElement("div");
-          item.className = "log-item";
-          item.innerHTML = `<div class="log-meta">${log.date}（継続${log.streak}日目でリセット）</div><div>${log.reason}</div>`;
-          logList.appendChild(item);
-        }
-      } else {
-        logContainer.style.display = "none";
-      }
-    }
-
-    function recordToday(levelText) {
-      const today = todayKey();
-
-      if (state.lastTapDate === today) {
-        notice.textContent = "今日はすでに記録済みです。";
-        render();
-        return;
-      }
-
-      let nextStreak = 1;
-
-      if (state.lastTapDate) {
-        const gap = diffDays(today, state.lastTapDate);
-
-        if (gap === 1) {
+        let nextStreak = 1;
+        if (state.lastTapDate && diffDays(today, state.lastTapDate) === 1) {
           nextStreak = Number(state.streak || 0) + 1;
-        } else {
-          nextStreak = 1;
+        }
+        setState((current) => ({
+          ...current,
+          streak: nextStreak,
+          bestStreak: Math.max(current.bestStreak || 0, nextStreak),
+          lastTapDate: today,
+          lastLevel: levelText,
+        }));
+        setNotice(`記録しました：${levelText}`);
+      }
+
+      function saveSettings() {
+        const next = {
+          habitName: draft.habitName.trim() || defaultState.habitName,
+          level1Text: draft.level1Text.trim() || defaultState.level1Text,
+          level2Text: draft.level2Text.trim() || defaultState.level2Text,
+        };
+        setState((current) => ({ ...current, ...next }));
+        setDraft(next);
+        setSettingsOpen(false);
+        setNotice("設定を保存しました。");
+      }
+
+      function submitReset() {
+        const cleanedReason = reason.trim();
+        if (!cleanedReason) {
+          setNotice("リセット原因を入力してください。");
+          return;
+        }
+        const log = {
+          id: makeId(),
+          date: today,
+          streak: Number(state.streak || 0),
+          category,
+          reason: cleanedReason,
+          createdAt: new Date().toISOString(),
+        };
+        setState((current) => ({
+          ...current,
+          bestStreak: Math.max(current.bestStreak || 0, current.streak || 0),
+          streak: 0,
+          lastTapDate: null,
+          lastLevel: null,
+          resetLogs: [...current.resetLogs, log],
+        }));
+        setReason("");
+        setCategory(CATEGORIES[0]);
+        setResetOpen(false);
+        setNotice("リセット原因を保存しました。明日からまた積み上げていこう☺");
+      }
+
+      function deleteLog(id) {
+        if (!window.confirm("この履歴を削除しますか？")) return;
+        setState((current) => ({
+          ...current,
+          resetLogs: current.resetLogs.filter((log) => log.id !== id),
+        }));
+        setNotice("選択した履歴を削除しました。");
+      }
+
+      function clearLogs() {
+        if (!window.confirm("リセット原因の履歴をすべて削除しますか？この操作は元に戻せません。")) return;
+        setState((current) => ({ ...current, resetLogs: [] }));
+        setNotice("リセット原因の履歴をすべて削除しました。");
+      }
+
+      function exportBackup() {
+        const backup = {
+          app: "アンガーマネジメント継続アプリ",
+          backupVersion: BACKUP_VERSION,
+          exportedAt: new Date().toISOString(),
+          data: state,
+        };
+        const blob = new Blob([JSON.stringify(backup, null, 2)], { type: "application/json;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = `anger-management-backup-${today}.json`;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        URL.revokeObjectURL(url);
+        setNotice("JSONバックアップを保存しました。");
+      }
+
+      function exportCsv() {
+        const rows = [
+          ["日付", "リセット時の継続日数", "カテゴリ", "原因"],
+          ...state.resetLogs.map((log) => [log.date, log.streak, log.category, log.reason]),
+        ];
+        const csv = "\uFEFF" + rows.map((row) => row.map(escapeCsv).join(",")).join("\r\n");
+        const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = `anger-management-logs-${today}.csv`;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        URL.revokeObjectURL(url);
+        setNotice("分析用CSVを保存しました。");
+      }
+
+      async function importBackup(event) {
+        const file = event.target.files?.[0];
+        event.target.value = "";
+        if (!file) return;
+        try {
+          const parsed = JSON.parse(await file.text());
+          const source = parsed?.data && typeof parsed.data === "object" ? parsed.data : parsed;
+          if (!source || typeof source !== "object" || Array.isArray(source)) throw new Error("invalid");
+          if (!window.confirm("現在のデータを、選択したバックアップの内容で置き換えますか？")) return;
+          const restored = normalizeState(source);
+          setState(restored);
+          setDraft({
+            habitName: restored.habitName,
+            level1Text: restored.level1Text,
+            level2Text: restored.level2Text,
+          });
+          setNotice("バックアップから復元しました。");
+        } catch {
+          setNotice("復元できませんでした。正しいJSONバックアップファイルを選択してください。");
         }
       }
 
-      state.streak = nextStreak;
-      state.lastTapDate = today;
-      state.lastLevel = levelText;
+      return (
+        <main className="min-h-screen px-4 py-7">
+          <div className="mx-auto w-full max-w-md space-y-5">
+            <section className="rounded-[28px] bg-white p-6 text-center shadow-xl shadow-orange-100/60 ring-1 ring-slate-100">
+              <div className="mx-auto mb-3 flex h-16 w-16 items-center justify-center rounded-full bg-orange-100 text-orange-600 text-3xl">
+                🔥
+              </div>
+              <p className="mb-1 text-sm text-slate-500">どちらか達成すれば継続</p>
+              <h1 className="text-2xl font-bold leading-relaxed text-slate-900">
+                {state.habitName}が
+                <br />
+                <span className="text-5xl font-black text-orange-600">{state.streak}</span> 日継続中
+              </h1>
 
-      saveState();
-      notice.textContent = `記録しました：${levelText}`;
-      render();
+              <div className="mt-5 rounded-2xl bg-slate-50 px-4 py-3 text-sm leading-6 text-slate-600">
+                {statusText}
+              </div>
+
+              <button
+                onClick={() => recordToday(state.level1Text)}
+                disabled={alreadyTappedToday}
+                className="mt-5 w-full rounded-2xl bg-orange-500 px-4 py-4 font-bold text-white shadow-md shadow-orange-200 transition hover:bg-orange-600 disabled:cursor-not-allowed disabled:bg-slate-300 disabled:shadow-none"
+              >
+                {alreadyTappedToday ? "今日は記録済み" : state.level1Text}
+              </button>
+              <button
+                onClick={() => recordToday(state.level2Text)}
+                disabled={alreadyTappedToday}
+                className="mt-3 w-full rounded-2xl bg-orange-200 px-4 py-4 font-bold text-orange-900 transition hover:bg-orange-300 disabled:cursor-not-allowed disabled:bg-slate-300 disabled:text-slate-600"
+              >
+                {alreadyTappedToday ? "今日は記録済み" : state.level2Text}
+              </button>
+              <button
+                onClick={() => setResetOpen(true)}
+                className="mt-3 flex w-full items-center justify-center gap-2 rounded-2xl border border-red-200 bg-white px-4 py-4 font-bold text-red-600 transition hover:bg-red-50"
+              >
+                🔄 リセットして原因を記録する
+              </button>
+
+              {notice && (
+                <div className="mt-4 rounded-xl bg-orange-50 px-3 py-2 text-sm leading-6 text-orange-800" role="status">
+                  {notice}
+                </div>
+              )}
+              {state.lastTapDate && state.lastLevel && (
+                <p className="mt-3 text-xs leading-5 text-slate-500">
+                  前回の記録：{state.lastTapDate} ／ {state.lastLevel}
+                </p>
+              )}
+            </section>
+
+            <section className="rounded-[24px] bg-white p-5 shadow-lg shadow-slate-100 ring-1 ring-slate-100">
+              <div className="mb-4 flex items-center gap-2">
+                <span className="text-xl">📊</span>
+                <h2 className="text-lg font-bold">統計</h2>
+              </div>
+              <div className="grid grid-cols-3 gap-3">
+                <div className="rounded-2xl bg-amber-50 p-3 text-center">
+                  <div className="text-xl mb-1">🏆</div>
+                  <p className="text-2xl font-black text-amber-700">{state.bestStreak}</p>
+                  <p className="text-xs text-amber-800">最長記録</p>
+                </div>
+                <div className="rounded-2xl bg-orange-50 p-3 text-center">
+                  <div className="text-xl mb-1">🔥</div>
+                  <p className="text-2xl font-black text-orange-700">{state.streak}</p>
+                  <p className="text-xs text-orange-800">現在の記録</p>
+                </div>
+                <div className="rounded-2xl bg-rose-50 p-3 text-center">
+                  <div className="text-xl mb-1">⚠️</div>
+                  <p className="text-2xl font-black text-rose-700">{state.resetLogs.length}</p>
+                  <p className="text-xs text-rose-800">リセット回数</p>
+                </div>
+              </div>
+
+              <h3 className="mt-5 text-sm font-bold text-slate-700">原因カテゴリの傾向</h3>
+              {categoryStats.length === 0 ? (
+                <p className="mt-2 rounded-xl bg-slate-50 p-3 text-sm text-slate-500">履歴が蓄積されると、ここに傾向が表示されます。</p>
+              ) : (
+                <div className="mt-3 space-y-3">
+                  {categoryStats.map((item, index) => {
+                    const max = categoryStats[0].count;
+                    return (
+                      <div key={item.name}>
+                        <div className="mb-1 flex justify-between text-sm">
+                          <span>{index + 1}. {item.name}</span>
+                          <span className="font-bold">{item.count}回</span>
+                        </div>
+                        <div className="h-2 overflow-hidden rounded-full bg-slate-100">
+                          <div className="h-full rounded-full bg-rose-400" style={{ width: `${(item.count / max) * 100}%` }} />
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              )}
+            </section>
+
+            {state.resetLogs.length > 0 && (
+              <section className="rounded-[24px] border border-rose-100 bg-rose-50/70 p-5">
+                <div className="flex items-center justify-between gap-3">
+                  <h2 className="flex items-center gap-2 font-bold text-rose-900">
+                    ⚠️ リセット原因の記録履歴
+                  </h2>
+                  <button onClick={clearLogs} className="text-xs text-slate-500 underline underline-offset-2">全履歴を削除</button>
+                </div>
+                <div className="mt-3 max-h-80 space-y-3 overflow-y-auto pr-1">
+                  {[...state.resetLogs].reverse().map((log) => (
+                    <article key={log.id} className="rounded-2xl bg-white p-4 shadow-sm">
+                      <div className="flex items-start justify-between gap-2">
+                        <div>
+                          <p className="text-sm font-bold text-rose-700">{log.date} ／ {log.category}</p>
+                          <p className="mt-1 text-xs text-slate-500">継続{log.streak}日でリセット</p>
+                        </div>
+                        <button onClick={() => deleteLog(log.id)} aria-label="この履歴を削除" className="rounded-lg p-2 text-slate-400 hover:bg-slate-100 hover:text-red-600">
+                          🗑️
+                        </button>
+                      </div>
+                      <p className="mt-3 whitespace-pre-wrap text-sm leading-6 text-slate-700">{log.reason}</p>
+                    </article>
+                  ))}
+                </div>
+              </section>
+            )}
+
+            <section className="rounded-[24px] bg-white p-5 shadow-lg shadow-slate-100 ring-1 ring-slate-100">
+              <div className="mb-3 flex items-center gap-2">
+                <span className="text-xl">🛡️</span>
+                <h2 className="text-lg font-bold">バックアップ・復元</h2>
+              </div>
+              <p className="text-sm leading-6 text-slate-600">
+                機種変更前にJSONを保存し、新しい端末で「JSONから復元」を選ぶとデータを引き継げます。
+              </p>
+              <div className="mt-4 grid grid-cols-2 gap-3">
+                <button onClick={exportBackup} className="flex items-center justify-center gap-2 rounded-2xl bg-emerald-600 px-3 py-3 text-sm font-bold text-white hover:bg-emerald-700">
+                  📥 JSON保存
+                </button>
+                <button onClick={() => fileInputRef.current?.click()} className="flex items-center justify-center gap-2 rounded-2xl border border-emerald-200 bg-white px-3 py-3 text-sm font-bold text-emerald-700 hover:bg-emerald-50">
+                  📤 JSONから復元
+                </button>
+              </div>
+              <button onClick={exportCsv} className="mt-3 flex w-full items-center justify-center gap-2 rounded-2xl bg-slate-100 px-3 py-3 text-sm font-bold text-slate-700 hover:bg-slate-200">
+                📊 履歴を分析用CSVで保存
+              </button>
+              <input ref={fileInputRef} type="file" accept="application/json,.json" onChange={importBackup} className="hidden" />
+              <p className="mt-3 text-xs leading-5 text-slate-500">JSONには設定、現在・最長記録、達成状況、リセット原因履歴が含まれます。</p>
+            </section>
+
+            <section className="rounded-[24px] bg-white p-5 shadow-lg shadow-slate-100 ring-1 ring-slate-100">
+              <button
+                onClick={() => setSettingsOpen((value) => !value)}
+                className="flex w-full items-center justify-between text-left"
+              >
+                <span className="flex items-center gap-2 text-lg font-bold">⚙️ 設定</span>
+                <span className="text-sm text-slate-500">{settingsOpen ? "閉じる" : "開く"}</span>
+              </button>
+              {settingsOpen && (
+                <div className="mt-5 space-y-4">
+                  <label className="block text-sm font-bold">
+                    目標名
+                    <input value={draft.habitName} onChange={(e) => setDraft({ ...draft, habitName: e.target.value })} className="mt-2 w-full rounded-xl border border-slate-300 px-4 py-3 font-normal outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-100" />
+                  </label>
+                  <label className="block text-sm font-bold">
+                    達成レベル1
+                    <input value={draft.level1Text} onChange={(e) => setDraft({ ...draft, level1Text: e.target.value })} className="mt-2 w-full rounded-xl border border-slate-300 px-4 py-3 font-normal outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-100" />
+                  </label>
+                  <label className="block text-sm font-bold">
+                    達成レベル2
+                    <input value={draft.level2Text} onChange={(e) => setDraft({ ...draft, level2Text: e.target.value })} className="mt-2 w-full rounded-xl border border-slate-300 px-4 py-3 font-normal outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-100" />
+                  </label>
+                  <button onClick={saveSettings} className="flex w-full items-center justify-center gap-2 rounded-2xl bg-slate-900 px-4 py-4 font-bold text-white hover:bg-slate-800">
+                    💾 設定を保存
+                  </button>
+                </div>
+              )}
+            </section>
+
+            <p className="px-4 pb-6 text-center text-xs leading-5 text-slate-400">
+              通常のデータはこのブラウザ内に保存されます。端末故障に備え、定期的にJSONバックアップを保存してください。
+            </p>
+          </div>
+
+          {resetOpen && (
+            <div className="fixed inset-0 z-50 flex items-end justify-center bg-slate-950/45 p-3 sm:items-center" role="dialog" aria-modal="true">
+              <div className="w-full max-w-md rounded-[28px] bg-white p-6 shadow-2xl">
+                <div className="flex items-start justify-between gap-4">
+                  <div>
+                    <h2 className="text-xl font-bold text-slate-900">リセット原因を記録</h2>
+                    <p className="mt-1 text-sm leading-6 text-slate-500">責めるためではなく、次に備えるための記録です。</p>
+                  </div>
+                  <button onClick={() => setResetOpen(false)} aria-label="閉じる" className="rounded-full bg-slate-100 p-2 text-slate-500 hover:bg-slate-200">✖</button>
+                </div>
+
+                <label className="mt-5 block text-sm font-bold">
+                  原因カテゴリ
+                  <select value={category} onChange={(e) => setCategory(e.target.value)} className="mt-2 w-full rounded-xl border border-slate-300 bg-white px-4 py-3 font-normal outline-none focus:border-rose-500 focus:ring-2 focus:ring-rose-100">
+                    {CATEGORIES.map((item) => <option key={item} value={item}>{item}</option>)}
+                  </select>
+                </label>
+
+                <label className="mt-4 block text-sm font-bold">
+                  何がありましたか？
+                  <textarea
+                    value={reason}
+                    onChange={(e) => setReason(e.target.value)}
+                    rows={5}
+                    maxLength={1000}
+                    placeholder="例：会議で意見を否定され、反射的に強い口調になった。睡眠不足もあった。"
+                    className="mt-2 w-full resize-none rounded-xl border border-slate-300 px-4 py-3 font-normal leading-6 outline-none focus:border-rose-500 focus:ring-2 focus:ring-rose-100"
+                  />
+                </label>
+                <p className="mt-1 text-right text-xs text-slate-400">{reason.length} / 1000</p>
+
+                <button onClick={submitReset} className="mt-4 flex w-full items-center justify-center gap-2 rounded-2xl bg-rose-600 px-4 py-4 font-bold text-white hover:bg-rose-700">
+                  ✅ 原因を保存してリセット
+                </button>
+                <button onClick={() => setResetOpen(false)} className="mt-2 w-full rounded-2xl px-4 py-3 text-sm font-bold text-slate-500 hover:bg-slate-50">キャンセル</button>
+              </div>
+            </div>
+          )}
+        </main>
+      );
     }
 
-    function saveSettings() {
-      state.habitName = habitNameInput.value.trim() || "腹を立てない（損得勘定）";
-      state.level1Text = level1TextInput.value.trim() || "腹を立てなかった！";
-      state.level2Text = level2TextInput.value.trim() || "表情に出さなかった！";
-
-      saveState();
-      updateInputFields();
-      notice.textContent = "設定を保存しました。";
-      render();
-    }
-
-    function resetAll() {
-      const ok = confirm("継続日数をリセットして原因を記録しますか？");
-      if (!ok) return;
-
-      const reason = prompt("何がリセットの原因でしたか？損得勘定が乱れた状況や感情を詳しく記録できます。");
-      if (reason === null) return; // キャンセルされたら処理中断
-
-      const cleanedReason = reason.trim() || "原因の入力なし";
-      const today = todayKey();
-
-      // 配列がない場合の初期化処理
-      if (!state.resetLogs) {
-        state.resetLogs = [];
-      }
-
-      // 新しいログオブジェクトを構造化して保存
-      state.resetLogs.push({
-        date: today,
-        streak: state.streak || 0,
-        reason: cleanedReason
-      });
-
-      state.streak = 0;
-      state.lastTapDate = null;
-      state.lastLevel = null;
-
-      saveState();
-      updateInputFields();
-      notice.textContent = "リセットを実行し、原因をログに保存しました。明日からまた積み上げましょう！";
-      render();
-    }
-
-    // ログの全クリア機能
-    clearLogButton.addEventListener("click", function() {
-      const ok = confirm("これまでのリセット原因ログをすべて削除しますか？（元に戻せません）");
-      if (ok) {
-        state.resetLogs = [];
-        saveState();
-        render();
-        notice.textContent = "ログ履歴をクリアしました。";
-      }
-    });
-
-    level1Button.addEventListener("click", function () {
-      recordToday(state.level1Text || "腹を立てなかった！");
-    });
-
-    level2Button.addEventListener("click", function () {
-      recordToday(state.level2Text || "表情に出さなかった！");
-    });
-
-    saveButton.addEventListener("click", saveSettings);
-    resetButton.addEventListener("click", resetAll);
-
-    updateInputFields();
-    render();
-
-    setInterval(render, 60000);
+    const root = ReactDOM.createRoot(document.getElementById("root"));
+    root.render(<App />);
   </script>
 </body>
 </html>
