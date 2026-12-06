@@ -3,17 +3,66 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f97316">
   <title>アンガーマネジメント継続アプリ</title>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🔥</text></svg>">
-  <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🔥</text></svg>">
-<!DOCTYPE html>
-<html lang="ja">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>アンガーマネジメント継続アプリ</title>
-  <link rel="icon" type="image/png" href="[https://fonts.gstatic.com/s/e/notoemoji/latest/1f525/512.png](https://fonts.gstatic.com/s/e/notoemoji/latest/1f525/512.png)" />
-<link rel="apple-touch-icon" href="[https://fonts.gstatic.com/s/e/notoemoji/latest/1f525/512.png](https://fonts.gstatic.com/s/e/notoemoji/latest/1f525/512.png)" />
+  <link id="favicon-link" rel="icon" type="image/png">
+  <link id="apple-icon-link" rel="apple-touch-icon">
+  <script>
+    (function () {
+      function createFireIconDataUrl(size) {
+        const canvas = document.createElement("canvas");
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext("2d");
+        if (!ctx) return "";
+
+        // オレンジ背景（角丸）
+        const radius = size * 0.22;
+        ctx.fillStyle = "#f97316";
+        ctx.beginPath();
+        ctx.roundRect(0, 0, size, size, radius);
+        ctx.fill();
+
+        // 中央に炎の絵文字を描画
+        ctx.font = `${Math.round(size * 0.62)}px "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif`;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText("🔥", size / 2, size / 2 + size * 0.04);
+
+        return canvas.toDataURL("image/png");
+      }
+
+      const icon192 = createFireIconDataUrl(192);
+      const icon512 = createFireIconDataUrl(512);
+
+      if (icon192) {
+        document.getElementById("favicon-link").href = icon192;
+        document.getElementById("apple-icon-link").href = icon192;
+      }
+
+      const manifest = {
+        id: "./",
+        name: "アンガーマネジメント継続アプリ",
+        short_name: "怒り管理",
+        start_url: "./",
+        scope: "./",
+        display: "standalone",
+        background_color: "#fff7ed",
+        theme_color: "#f97316",
+        icons: [
+          { src: icon192, sizes: "192x192", type: "image/png", purpose: "any" },
+          { src: icon512, sizes: "512x512", type: "image/png", purpose: "any" }
+        ]
+      };
+
+      const blob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
+      const manifestUrl = URL.createObjectURL(blob);
+      const manifestLink = document.createElement("link");
+      manifestLink.rel = "manifest";
+      manifestLink.href = manifestUrl;
+      document.head.appendChild(manifestLink);
+    })();
+  </script>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- React & ReactDOM CDN -->
